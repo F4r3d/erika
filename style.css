@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+/* <weight>: Use a value from 300 to 800
+<uniquifier>: Use a unique and descriptive class name */
+
+/* .open-sans-<uniquifier> {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+} */
+
+
+/* Reset Básico */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+--azulescuro: #345E6D;
+--azul: #8B9BAF;
+--begeescuro: #D6C1BB;
+--bege: #E8D4C4;
+--branco: #EBE6DD;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+    scroll-behavior: smooth;
+}
+
+html {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+}
+
+
+body {
+    font-family: "Open Sans", sans-serif;
+    line-height: 1.6;
+    color: #345E6D;
+    background-color: #EBE6DD;
+}
+
+header {
+    top: 0;
+    background: #E8D4C4;
+    padding: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.brand-title h1 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    text-align: center 
+}
+
+.hero-banner {
+    position: relative;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%); /* Garante centralização perfeita */
+    width: 100%;
+    
+    opacity: 0;
+    visibility: hidden;
+    
+    /* Transição para opacidade E visibilidade */
+    transition: opacity 1.5s ease-in-out, visibility 1.5s;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.slide-content {
+    display: flex;
+    align-items: center;    /* Centraliza verticalmente a imagem e o texto */
+    justify-content: center; /* Centraliza o conjunto todo no meio do slide */
+    gap: 20px;              /* Cria o espaço entre a imagem e o texto */
+    padding: 10px;
+}
+
+.slide-content img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.slide-text p {
+    margin: 0;              /* Remove margens padrão que podem desalinhá-lo */
+    font-size: 1.1rem;
+    line-height: 1.2;
+}
+
+nav {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    height: 30px;
+    z-index: 1001;
+    background-color: #EBE6DD;
+    border-bottom: 1px solid #eee; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+nav a {
+    font-size: 18px;
+    text-decoration: none;
+    color: #345E6D;
+
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+}
+
+/* Exemplo com troca de cor e uma barrinha embaixo */
+.nav-link.active {
+    color: #345E6D; /* Cor do WhatsApp ou a que você preferir */
+    font-weight: bold;
+    border-bottom: 2px solid #345E6D;
+}
+
+/* Garanta que o link padrão tenha uma transição suave */
+.nav-link {
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: #333;
+    padding: 5px 10px;
+}
+
+main { 
+    /* Ocupa pelo menos a altura da tela menos o espaço do menu/footer */
+    min-height: calc(100vh - 100px); 
+}
+
+/* Grid de Produtos - MOBILE FIRST (1 coluna) */
+
+
+section {
+    display: none; 
+}
+
+/* Somente a que tiver a classe active-section aparece */
+section.active-section {
+    display: block;
+    animation: fadeIn 0.5s ease-in; /* Um toque extra de suavidade */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.categoria-item img {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+.link-categoria {
+    text-decoration: none; /* Tira qualquer sublinhado azul chato */
+    cursor: pointer;
+}
+.categoria-item:hover {
+    transform: scale(1.02); /* Dá um leve zoom quando passa o mouse */
+    transition: 0.3s;
+}
+
+.padrao {
+    padding-left: 10%; 
+    padding-right: 10%;
+    text-align: center; 
+}
+
+.padrao h2 {
+    position: sticky;
+    top: 30px;
+    background-color: #EBE6DD; 
+    z-index: 90;
+    padding: 10px;
+}
+
+/* Início Content */
+
+.categoria-item {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    line-height: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.categoria-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.categoria-titulo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    padding: 20px 0 10px 0;
+    text-align: center;
+}
+
+.categoria-titulo h2 {
+    color: white !important;
+    margin: 0 !important;
+    font-size: 1.2rem !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* FIM Início */
+
+
+
+.vitrine {
+    padding-left: 10%; 
+    padding-right: 10%;
+    text-align: center; 
+}
+
+.vitrine h2 {
+    position: sticky;
+    top: 30px;
+    background-color: #EBE6DD; 
+    z-index: 90;
+    padding: 10px;
+}
+
+.grid-produtos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    border: 1px solid #8B9BAF;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.card img {
+    width: 75%;
+    border-radius: 5px;
+
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* MODAL ITEM */
+
+.sem-scroll {
+    overflow: hidden;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.ocultar {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.modal-galeria { 
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Um container em cima do outro */
+    align-items: center;
+}
+
+.foto-destaque {
+    width: 250px;
+    height: 300px;
+    /* margin-left: auto;
+    margin-right: auto; */
+    border-radius: 15%;
+    overflow: hidden;
+}
+
+#modalFotoDestaque {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    justify-content: center;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+}
+
+#modalMiniaturas {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+/* Miniaturas */
+.thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.mini-foto {
+    width: 60px !important;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.mini-foto.ativa {
+    border-color: #345E6D;
+    box-shadow: 0 0 5px rgba(41, 76, 93, 0.5);
+}
+
+.mini-foto:hover {
+    transform: scale(1.2);
+} 
+
+.descritivo-longo {
+    font-size: 18px;
+}
+
+.mensagem-extra {
+    text-align: left;
+    font-size: 15px
+}
+
+.modal-preco {
+    font-size: 21px;
+    color: #345E6D;
+}
+
+.btn-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* Espaço entre o ícone e o texto */
+    
+    background-color: #25d366;
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    
+    padding: 12px 24px;
+    border-radius: 50px; /* Estilo "pílula", bem moderno */
+    
+    margin: 20px auto;
+    width: fit-content; /* O botão só cresce o necessário para o texto */
+    
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe57;
+    transform: translateY(-2px); /* Ele "sobe" um pouquinho */
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+.btn-whatsapp svg {
+    /* O ícone herda a cor do texto (branco) */
+    fill: currentColor;
+}
+
+/* FIM Modal ITEM */
+
+
+
+/* MEDIA QUERY - Para telas maiores (Desktop) */
+@media (min-width: 768px) {
+    .grid-produtos {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas no PC */
+    }
+
+    .hero {
+        padding: 30px 0;
+        text-align: center;
+    }
+}
